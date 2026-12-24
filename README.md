@@ -2,7 +2,8 @@
 
 🌐 [Try it now!](https://dadatuputi.github.io/finance-tools/)
 
-Browser-based tools for converting financial statements to CSV format for budgeting software.
+Browser-based tools for converting financial statements to CSV format for budgeting software,
+plus a DS Logon password generator.
 
 ## 💳 [Military Star Statement Converter](https://dadatuputi.github.io/finance-tools/milstar/)
 
@@ -21,6 +22,14 @@ Convert Wise transaction exports to YNAB-compatible CSV format.
 - Editable transaction details
 - Transaction totals and summaries
 - One-click YNAB download
+
+## 🔐 [DS Logon Password Generator](https://dadatuputi.github.io/finance-tools/dslogon/)
+
+Generate random passwords that meet the DS Logon rules.
+
+- 15 to 128 characters, with uppercase, lowercase, number and special characters
+- At least 8 characters that are not in your current password, if you enter it
+- Long passwords leave 8 characters unused, so the next one can always be different enough
 
 ## 🔒 Security
 
@@ -53,3 +62,4 @@ Based on:
 
 - The original [import_milstar_pdf.py](https://github.com/dadatuputi/finance-tools/blob/master/import_milstar_pdf.py) script
 - The original [wise_to_ynab.py](https://gist.github.com/dadatuputi/b961882b8c8535aa30aacbdc446219c4) script
+- The original [new-dslogon-password.sh](https://gist.github.com/dadatuputi/1f19e434514fe5278fea60890642dc39) script

@@ -296,3 +296,81 @@ td.editable:focus {
     font-size: 0.9em;
     color: #888;
 }
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.panel button {
+    margin: 0;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.field label {
+    font-weight: bold;
+}
+
+.field input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.field input[type="number"] {
+    max-width: 100px;
+}
+
+.field-hint {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.password {
+    display: block;
+    min-height: 1.5em;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 4px;
+    background: #f8f9fa;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.1em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.nav-emoji {
+    font-size: 48px;
+    line-height: 1;
+}
+
+@media (max-width: 700px) {
+    .nav-container {
+        position: static;
+        transform: none;
+        min-width: 0;
+        flex-direction: column;
+    }
+
+    .nav-item + .nav-item {
+        border-left: none;
+        border-top: 1px solid #ccc;
+        padding-left: 0;
+        padding-top: 40px;
+    }
+}
