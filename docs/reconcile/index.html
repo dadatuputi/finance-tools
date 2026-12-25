@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank vs YNAB Check</title>
+    <link rel="stylesheet" href="../static/style.css" />
+</head>
+<body>
+    <div class="intro">
+        <h1>🔎 Bank vs YNAB Check</h1>
+
+        <p>Compare a bank's transaction download with a YNAB register export, and list what one has that the other doesn't</p>
+
+        <ol>
+           <li>Pick the bank's CSV download (a CSV from the Military Star converter works too)</li>
+           <li>Pick a YNAB register export (in YNAB: an account, then Export)</li>
+           <li>Choose the YNAB account and the year, then click <code>Compare</code></li>
+        </ol>
+    </div>
+
+    <div class="intro numbered-box">
+        <div class="box-number">1</div>
+        <p><label>Bank CSV <input type="file" id="bankInput" accept=".csv,text/csv" /></label></p>
+        <p><label>YNAB register export <input type="file" id="ynabInput" accept=".csv,text/csv" /></label></p>
+        <p>
+            <label>YNAB account <select id="accountSelect"><option value="">(only one account)</option></select></label>
+            <label>Year <input type="number" id="yearInput" min="2000" max="2100" style="width: 6em" /></label>
+            <label>Days apart that still match <input type="number" id="daysInput" value="3" min="0" max="15" style="width: 4em" /></label>
+        </p>
+        <button id="compareButton" disabled>Compare</button>
+    </div>
+
+    <div class="csv-viewer numbered-box">
+        <div class="box-number">2</div>
+        <div class="header">
+            <h3>Differences</h3>
+            <button id="downloadButton" disabled>Download CSV</button>
+        </div>
+        <div class="summary" id="summary"></div>
+        <div id="differences"></div>
+    </div>
+
+    <footer>
+        All processing happens in your browser - your data never leaves your device.<br>
+        <a href="https://github.com/dadatuputi/finance-tools">View source code on GitHub</a>
+    </footer>
+
+    <script src="../static/reconcile.js"></script>
+    <script src="../static/reconcile_page.js"></script>
+</body>
+</html>
