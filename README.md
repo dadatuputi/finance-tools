@@ -22,6 +22,36 @@ Convert Wise transaction exports to YNAB-compatible CSV format.
 - Transaction totals and summaries
 - One-click YNAB download
 
+## 🔎 [Bank vs YNAB Check](https://dadatuputi.github.io/finance-tools/reconcile/)
+
+Compare a bank's CSV download with a YNAB register export for one account and year.
+
+- Lists bank transactions missing from YNAB, YNAB transactions the bank doesn't have,
+  and pairs whose date or amount differ
+- Reads YNAB register exports (joining split transactions back together), this repo's
+  Military Star CSV, and bank CSVs with an Amount, Debit/Credit or Outflow/Inflow column
+- Works out whether the bank writes purchases as positive or negative
+- Downloads the differences as a CSV
+
+### The yearly check, from the command line
+
+`tools/reconcile.js` runs the same checks over a year of records, and also checks the
+statements themselves: that each one's opening balance plus its transactions equals its
+closing balance, that each closing balance carries over to the next statement, and that
+no days fall between statements.
+
+```sh
+node tools/reconcile.js compare --bank checking-2026.csv --ynab register.csv \
+    --account "Checking" --year 2026 --out differences.csv
+node tools/reconcile.js statements --manifest statements.csv --year 2026
+```
+
+The statements manifest has one row per statement:
+`account,name,start,end,opening,closing,kind,transactions` (`kind` is `credit` for a card;
+`transactions` optionally names that statement's CSV). The top of
+[tools/reconcile.js](tools/reconcile.js) explains every option. Both commands exit 1 when
+anything doesn't reconcile.
+
 ## 🔒 Security
 
 All processing happens in your browser - your data never leaves your device.
