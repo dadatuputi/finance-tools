@@ -113,15 +113,22 @@ const heading = (x, y, text, version) => version.splitHeadings
 const headingKey = {'Date': 'date', 'Description': 'description', 'Reference #': 'reference',
                     'Location': 'location', 'Amount': 'amount'};
 
-function summaryPage({version, debits, credits, fees}) {
+const centsOf = amount => Math.round(parseFloat(amount.replace(/[$,]/g, '')) * 100);
+const dollars = cents => `${cents < 0 ? '-' : ''}$${(Math.abs(cents) / 100).toFixed(2)}`;
+
+// The New Balance is worked out rather than given, so that every fixture's summary
+// adds up the way a real statement's does: Previous Balance plus the debits, credits,
+// fees and interest
+function summaryPage({version, previous = '$0.00', debits, credits, fees}) {
+    const newBalance = dollars([previous, debits, credits, fees].map(centsOf).reduce((a, b) => a + b, 0));
     const rows = [
         ['Account Summary', null],
-        ['Previous Balance', '$0.00'],
+        ['Previous Balance', previous],
         ['Purchases/Other Debits', debits],
         ['Payments/Other Credits', credits],
         ['Fees Charged', fees],
         ['Interest Charged', '$0.00'],
-        ['New Balance', debits]
+        ['New Balance', newBalance]
     ];
 
     const fragments = [];
@@ -216,7 +223,7 @@ const FIXTURE_FILES = {
     ],
 
     'v2026-06-statement.pdf': [
-        summaryPage({version: VERSIONS['v2026-06'], debits: '$90.00', credits: '-$100.00', fees: '$0.00'}),
+        summaryPage({version: VERSIONS['v2026-06'], previous: '$10.00', debits: '$90.00', credits: '-$100.00', fees: '$0.00'}),
         transactionsPage({
             version: VERSIONS['v2026-06'],
             columns: ALL_COLUMNS,
@@ -235,7 +242,7 @@ const FIXTURE_FILES = {
     // When no transaction has a reference number, the column is left out of the table
     // altogether - handled since b7b536f, well before either version above
     'v2025-12-no-reference-column.pdf': [
-        summaryPage({version: VERSIONS['v2025-12'], debits: '$0.00', credits: '-$70.00', fees: '$0.00'}),
+        summaryPage({version: VERSIONS['v2025-12'], previous: '$70.00', debits: '$0.00', credits: '-$70.00', fees: '$0.00'}),
         transactionsPage({
             version: VERSIONS['v2025-12'],
             columns: ['Date', 'Description', 'Location', 'Amount'],
@@ -263,7 +270,7 @@ const FIXTURE_FILES = {
 
     // A billing cycle with no activity
     'v2026-06-no-activity.pdf': [
-        summaryPage({version: VERSIONS['v2026-06'], debits: '$0.00', credits: '$0.00', fees: '$0.00'})
+        summaryPage({version: VERSIONS['v2026-06'], previous: '$110.00', debits: '$0.00', credits: '$0.00', fees: '$0.00'})
     ]
 };
 

@@ -13,7 +13,7 @@ const {loadConverter, rawFragments, FIXTURES} = require('./helpers/harness');
 
 const balanced = reconciliation => reconciliation.every(check => check.balanced);
 const assertBalanced = reconciliation => {
-    assert.strictEqual(reconciliation.length, 3, 'expected all three statement totals to be checked');
+    assert.strictEqual(reconciliation.length, 4, 'expected all four statement totals to be checked');
     assert.ok(balanced(reconciliation), JSON.stringify(reconciliation));
 };
 
@@ -129,6 +129,31 @@ test('reconciliation reports a table that was only partly read', () => {
     const problem = short.find(check => !check.balanced);
     assert.strictEqual(problem.label, 'Purchases/Other Debits');
     assert.deepStrictEqual([problem.expected, problem.actual], [9000, 2000]);
+});
+
+test('reconciliation checks the balance moves by exactly what was parsed', () => {
+    const app = loadConverter();
+    const rows = [
+        {Date: '2026-07-06', Memo: 'Charge', Payee: 'EXAMPLE-STORE.com', Outflow: '$20.00'},
+        {Date: '2026-07-10', Memo: 'ACH Online Pymt', Payee: 'ECP Payment', Outflow: '-$100.00'}
+    ];
+    const totals = {debits: 2000, credits: -10000, fees: 0, previous: 15000, interest: 300};
+
+    const balanced = app.call('reconcile', rows, Object.assign({new: 7300}, totals));
+    assert.deepStrictEqual(balanced.find(check => check.label === 'New Balance'),
+        {balanced: true, label: 'New Balance', expected: 7300, actual: 7300});
+
+    // A transaction the tables did not show, and the summary totals did not count either
+    const off = app.call('reconcile', rows, Object.assign({new: 9300}, totals));
+    assert.strictEqual(off.find(check => check.label === 'New Balance').balanced, false);
+
+    // Without both balances there is nothing to check against
+    assert.strictEqual(app.call('reconcile', rows, {debits: 2000}).length, 1);
+});
+
+test('the balances each statement starts and ends at are read', async () => {
+    const {balances} = await loadConverter().parse('v2026-06-with-fees.pdf');
+    assert.deepStrictEqual(balances, {previous: 0, new: 11000});
 });
 
 // A real statement's amounts are someone's purchase history. The fixtures use whole

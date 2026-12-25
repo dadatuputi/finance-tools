@@ -14,7 +14,7 @@ stream
 BT /F1 8 Tf 1 0 0 1 373.4 648.8 Tm (Account Summary) Tj ET
 BT /F1 8 Tf 1 0 0 1 373.4 637.3 Tm (Previous Balance) Tj ET
 BT /F1 8 Tf 1 0 0 1 443.4 637.3 Tm ( ) Tj ET
-BT /F1 8 Tf 1 0 0 1 563.5 637.3 Tm ($0.00) Tj ET
+BT /F1 8 Tf 1 0 0 1 563.5 637.3 Tm ($10.00) Tj ET
 BT /F1 8 Tf 1 0 0 1 373.4 625.8 Tm (Purchases/Other Debits) Tj ET
 BT /F1 8 Tf 1 0 0 1 443.4 625.8 Tm ( ) Tj ET
 BT /F1 8 Tf 1 0 0 1 563.5 625.8 Tm ($90.00) Tj ET
@@ -30,7 +30,7 @@ BT /F1 8 Tf 1 0 0 1 443.4 591.3 Tm ( ) Tj ET
 BT /F1 8 Tf 1 0 0 1 563.5 591.3 Tm ($0.00) Tj ET
 BT /F1 8 Tf 1 0 0 1 373.4 579.8 Tm (New Balance) Tj ET
 BT /F1 8 Tf 1 0 0 1 443.4 579.8 Tm ( ) Tj ET
-BT /F1 8 Tf 1 0 0 1 563.5 579.8 Tm ($90.00) Tj ET
+BT /F1 8 Tf 1 0 0 1 563.5 579.8 Tm ($0.00) Tj ET
 BT /F1 8 Tf 1 0 0 1 63 500 Tm (ayment Information) Tj ET
 BT /F1 8 Tf 1 0 0 1 60 500 Tm (P) Tj ET
 endstream
