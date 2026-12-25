@@ -46,6 +46,26 @@ test('several statements become one CSV', async (t) => {
     });
 });
 
+test('statements uploaded together are checked for one missing in between', async (t) => {
+    await t.test('consecutive statements pass', async () => {
+        const app = loadConverter();
+        app.select(['v2026-06-no-activity.pdf', 'v2026-06-with-fees.pdf']);
+        await app.process();
+        assert.doesNotMatch(app.nodes.csvSummary.text, /statement before it missing/);
+    });
+
+    await t.test('a gap is named', async () => {
+        const app = loadConverter();
+        // with-fees ends at $110 and no-activity starts there; v2026-06 starts at $10,
+        // which nothing uploaded ends at
+        app.select(['v2026-06-no-activity.pdf', 'v2026-06-statement.pdf']);
+        await app.process();
+        assert.match(app.nodes.csvSummary.text,
+            /v2026-06-no-activity\.pdf: starts from a balance of \$110\.00, which no other uploaded statement ends at/);
+        assert.doesNotMatch(app.nodes.csvSummary.text, /v2026-06-statement\.pdf: starts from/);
+    });
+});
+
 test('a single statement keeps its own name', async () => {
     const app = loadConverter();
     app.select(['v2026-06-statement.pdf']);

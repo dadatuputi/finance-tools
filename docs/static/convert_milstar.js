@@ -21,9 +21,12 @@ const COLUMN_LABELS = ['Date', 'Description', 'Reference #', 'Location', 'Amount
 // Account Summary lines on page 1, used to check the parsed tables add up. Keyed
 // without whitespace so that a label split across text fragments still matches.
 const SUMMARY_LABELS = {
+    'PreviousBalance': 'previous',
     'Purchases/OtherDebits': 'debits',
     'Payments/OtherCredits': 'credits',
-    'FeesCharged': 'fees'
+    'FeesCharged': 'fees',
+    'InterestCharged': 'interest',
+    'NewBalance': 'new'
 };
 
 // How many fragments a summary label may be split across
@@ -201,8 +204,28 @@ async function processPdfs() {
         .flatMap(result => result.transactions)
         .sort((a, b) => a.Date.localeCompare(b.Date));
 
-    displaySummary(results);
+    displaySummary(results, findBreaks(results));
     displayTransactions(transactions);
+}
+
+// Statements uploaded together should follow on from one another: each one's Previous
+// Balance is the New Balance of the one before. A statement whose Previous Balance no
+// other upload ends at either starts the run, or has a statement missing before it.
+// Only one can start the run - the earliest - so name the rest.
+function findBreaks(results) {
+    const read = results.filter(result => !result.error && result.balances &&
+        result.balances.previous !== undefined && result.balances.new !== undefined);
+    if (read.length < 2) return [];
+
+    const firstDate = result => result.transactions.length
+        ? result.transactions.map(transaction => transaction.Date).sort()[0] : '9999';
+    const unlinked = read
+        .filter(result => !read.some(other => other !== result && other.balances.new === result.balances.previous))
+        .sort((a, b) => firstDate(a).localeCompare(firstDate(b)) || a.name.localeCompare(b.name));
+
+    return unlinked.slice(1).map(result =>
+        `${result.name}: starts from a balance of ${formatCents(result.balances.previous)}, which no other ` +
+        'uploaded statement ends at - is the statement before it missing?');
 }
 
 async function readPages(file) {
@@ -295,7 +318,11 @@ function parseStatement(pages) {
     }
 
     if (!found.length) console.log('Found no transactions.');
-    return {transactions: found, reconciliation: reconcile(found, totals)};
+    return {
+        transactions: found,
+        reconciliation: reconcile(found, totals),
+        balances: {previous: totals.previous, new: totals.new}
+    };
 }
 
 function buildTransaction(cells) {
@@ -368,6 +395,17 @@ function reconcile(found, totals) {
         {label: 'Fees Charged', expected: totals.fees, actual: sum(fees)}
     ];
 
+    // The statement's balance should move by exactly what was parsed out of it.
+    // Interest is taken from the summary: the tables list purchases, payments and fees,
+    // and interest is charged on the balance rather than listed among them.
+    if (totals.previous !== undefined && totals.new !== undefined) {
+        checks.push({
+            label: 'New Balance',
+            expected: totals.new,
+            actual: totals.previous + sum(() => true) + (totals.interest || 0)
+        });
+    }
+
     // Only report on totals the statement actually stated
     return checks
         .filter(check => check.expected !== undefined)
@@ -380,7 +418,7 @@ function formatCents(cents) {
 }
 
 // Display and download functions
-function displaySummary(results) {
+function displaySummary(results, breaks = []) {
     elements.csvSummary.innerHTML = '';
 
     const total = results.reduce((sum, result) => sum + result.transactions.length, 0);
@@ -409,6 +447,13 @@ function displaySummary(results) {
             line.textContent = `${result.name}: does not match the statement totals — ${detail}. Check the preview.`;
         }
 
+        elements.csvSummary.appendChild(line);
+    });
+
+    breaks.forEach(text => {
+        const line = document.createElement('div');
+        line.className = 'warning';
+        line.textContent = text;
         elements.csvSummary.appendChild(line);
     });
 }

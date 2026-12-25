@@ -9,12 +9,12 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 4 0 obj
-<< /Length 1153 >>
+<< /Length 1154 >>
 stream
 BT /F1 8 Tf 1 0 0 1 373.4 648.8 Tm (Account Summary) Tj ET
 BT /F1 8 Tf 1 0 0 1 373.4 637.3 Tm (Previous Balance) Tj ET
 BT /F1 8 Tf 1 0 0 1 443.4 637.3 Tm ( ) Tj ET
-BT /F1 8 Tf 1 0 0 1 563.5 637.3 Tm ($0.00) Tj ET
+BT /F1 8 Tf 1 0 0 1 563.5 637.3 Tm ($70.00) Tj ET
 BT /F1 8 Tf 1 0 0 1 373.4 625.8 Tm (Purchases/Other Debits) Tj ET
 BT /F1 8 Tf 1 0 0 1 443.4 625.8 Tm ( ) Tj ET
 BT /F1 8 Tf 1 0 0 1 563.5 625.8 Tm ($0.00) Tj ET
@@ -82,11 +82,11 @@ xref
 0000000058 00000 n 
 0000000121 00000 n 
 0000000218 00000 n 
-0000001423 00000 n 
-0000001549 00000 n 
-0000003437 00000 n 
+0000001424 00000 n 
+0000001550 00000 n 
+0000003438 00000 n 
 trailer
 << /Size 8 /Root 1 0 R >>
 startxref
-3563
+3564
 %%EOF
