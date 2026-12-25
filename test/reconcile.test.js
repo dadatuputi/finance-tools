@@ -291,3 +291,23 @@ test('reconcile explains how to use it when run without a command', () => {
     assert.strictEqual(run([]).code, 2);
     assert.match(run(['compare', '--bank']).output, /--bank needs a value/);
 });
+
+// The page script reads element ids and the page supplies them; a change to either
+// alone breaks the page silently in the browser
+test('the Bank vs YNAB page and its script still agree', () => {
+    const docs = path.join(__dirname, '..', 'docs');
+    const html = fs.readFileSync(path.join(docs, 'reconcile', 'index.html'), 'utf8');
+    const script = fs.readFileSync(path.join(docs, 'static', 'reconcile_page.js'), 'utf8');
+
+    const ids = [...script.matchAll(/getElementById\('([^']+)'\)/g)].map(match => match[1]);
+    assert.ok(ids.length >= 9, `expected the page script to look up its elements, found ${ids.length}`);
+    ids.forEach(id => assert.match(html, new RegExp(`id="${id}"`), `#${id} is missing from the page`));
+
+    for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) {
+        assert.ok(fs.existsSync(path.join(docs, 'reconcile', src)), `${src} does not exist`);
+    }
+    // Every Reconcile function the page calls is one the module provides
+    for (const [, name] of script.matchAll(/Reconcile\.(\w+)/g)) {
+        assert.ok(name in R, `reconcile.js has no ${name}`);
+    }
+});
